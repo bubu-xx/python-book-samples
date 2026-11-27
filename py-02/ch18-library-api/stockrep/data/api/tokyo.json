@@ -1,0 +1,7 @@
+[
+  {"id": "T-0101", "date": "2026-11-12", "sku": "MD-1001", "kind": "in", "quantity": 30},
+  {"id": "T-0102", "date": "2026-11-12", "sku": "MD-1004", "kind": "in", "quantity": 10},
+  {"id": "T-0103", "date": "2026-11-13", "sku": "MD-1002", "kind": "out", "quantity": 40},
+  {"id": "T-0104", "date": "2026-11-13", "sku": "MD-1001", "kind": "out", "quantity": 18},
+  {"id": "T-0105", "date": "2026-11-14", "sku": "MD-1004", "kind": "out", "quantity": 7}
+]

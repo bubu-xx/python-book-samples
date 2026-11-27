@@ -1,0 +1,116 @@
+import datetime as dt
+from collections.abc import Callable
+
+import httpx2
+import pytest
+
+from stockrep import InvalidResponseError, SourceError, report
+from stockrep.api import ApiSource, WarehouseApi
+
+type Handler = Callable[[httpx2.Request], httpx2.Response]
+
+URL = "http://warehouse.test/v1/warehouses/tokyo/movements"
+
+
+def record(n: int, **changes: object) -> dict[str, object]:
+    """Web API が返す形の記録1件。changes で項目を書き換える。"""
+    row: dict[str, object] = {
+        "id": f"T-{n}",
+        "date": "2026-11-12",
+        "sku": "MD-1001",
+        "kind": "in",
+        "quantity": n,
+    }
+    return row | changes
+
+
+def page(*records: dict[str, object], next_url: str | None = None) -> httpx2.Response:
+    body = {"warehouse": "tokyo", "movements": list(records), "next": next_url}
+    return httpx2.Response(200, json=body)
+
+
+def make_api(handler: Handler) -> WarehouseApi:
+    """通信の代わりに handler を呼ぶクライアントで窓口を作る。呼び直す前に待たない。"""
+    transport = httpx2.MockTransport(handler)
+    client = httpx2.Client(transport=transport, base_url="http://warehouse.test")
+    return WarehouseApi(client, sleep=lambda _: None)
+
+
+def test_follows_next_pages() -> None:
+    seen: list[str] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        if str(request.url) in seen:
+            pytest.fail(f"同じページをもう一度取りにきました: {request.url}")
+        seen.append(str(request.url))
+        if "cursor" not in request.url.params:
+            next_url = "/v1/warehouses/tokyo/movements?since=2026-11-12&cursor=2"
+            return page(record(1), record(2), next_url=next_url)
+        return page(record(3))
+
+    api = make_api(handler)
+    ids = [r.id for r in api.records("tokyo", since=dt.date(2026, 11, 12))]
+    assert ids == ["T-1", "T-2", "T-3"]
+    assert seen == [f"{URL}?since=2026-11-12", f"{URL}?since=2026-11-12&cursor=2"]
+
+
+def test_retries_temporary_failures() -> None:
+    answers: list[httpx2.Response | httpx2.TransportError] = [
+        httpx2.ReadTimeout("timed out"),
+        httpx2.Response(503),
+        page(record(1)),
+    ]
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        answer = answers.pop(0)
+        if isinstance(answer, httpx2.TransportError):
+            raise answer
+        return answer
+
+    assert [r.id for r in make_api(handler).records("tokyo")] == ["T-1"]
+    assert answers == []
+
+
+def test_gives_up_after_retries() -> None:
+    calls: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        calls.append(request)
+        raise httpx2.ConnectError("[Errno 111] Connection refused")
+
+    with pytest.raises(SourceError, match="Connection refused") as info:
+        list(make_api(handler).records("tokyo"))
+    assert isinstance(info.value.__cause__, httpx2.ConnectError)
+    assert len(calls) == 3
+
+
+def test_client_error_is_not_retried() -> None:
+    calls: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        calls.append(request)
+        return httpx2.Response(404, json={"detail": "知らない倉庫です"})
+
+    with pytest.raises(SourceError, match="404 Not Found"):
+        list(make_api(handler).records("tokyo"))
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        pytest.param(record(1, quantity="30"), id="quantity-as-text"),
+        pytest.param(record(1, quantity=0), id="quantity-zero"),
+        pytest.param(record(1, sku="1001"), id="sku-pattern"),
+        pytest.param(record(1, date="2026-11-31"), id="no-such-date"),
+    ],
+)
+def test_rejects_broken_record(broken: dict[str, object]) -> None:
+    api = make_api(lambda request: page(broken))
+    with pytest.raises(InvalidResponseError, match="応答が約束と違います"):
+        list(api.records("tokyo"))
+
+
+def test_api_source_can_be_reported() -> None:
+    api = make_api(lambda request: page(record(30), record(18, kind="out")))
+    assert report(ApiSource(api, "tokyo")) == ["MD-1001    12"]

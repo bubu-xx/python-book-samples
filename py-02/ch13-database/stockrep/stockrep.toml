@@ -1,0 +1,8 @@
+# stockrep の設定。STOCKREP_API_URL などの環境変数が、ここに書いた値より優先する。
+[api]
+url = "http://127.0.0.1:8765"
+timeout = 5.0
+retries = 3
+
+[database]
+path = "stockrep.db"

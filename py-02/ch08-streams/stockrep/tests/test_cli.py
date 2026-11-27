@@ -1,0 +1,71 @@
+import datetime as dt
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from stockrep import cli
+
+
+def test_main_uses_today_by_default(
+    csv_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(cli, "today", lambda: dt.date(2026, 11, 3))
+    cli.main([str(csv_path)])
+    assert capsys.readouterr().out == "2026-11-03 時点の在庫\nMD-1001    40\n"
+
+
+@pytest.mark.slow
+def test_runs_as_a_command(csv_path: Path) -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "stockrep", str(csv_path), "--until", "2026-11-30"],
+        capture_output=True,
+        encoding="utf-8",
+        check=True,
+    )
+    assert result.stdout == "2026-11-30 時点の在庫\nMD-1001    28\nMD-1002    25\n"
+
+
+def test_main_json(csv_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    cli.main([str(csv_path), "--until", "2026-11-30", "--json"])
+    assert capsys.readouterr().out == '{"MD-1001": 28, "MD-1002": 25}\n'
+
+
+def test_invalid_record_exits_with_1(
+    broken_csv_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert cli.main([str(broken_csv_path)]) == 1
+    assert capsys.readouterr().err == "stockrep: 3行目: 知らない倉庫です: nagoya\n"
+
+
+def test_missing_file_exits_with_1(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "nothing.csv"
+    assert cli.main([str(path)]) == 1
+    assert capsys.readouterr().err.startswith(f"stockrep: 記録を読めません: {path}")
+
+
+def test_check_prints_every_error(
+    broken_csv_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert cli.main([str(broken_csv_path), "--check"]) == 1
+    assert capsys.readouterr().err.splitlines() == [
+        "stockrep: 3行目: 知らない倉庫です: nagoya",
+        "stockrep: 5行目: invalid literal for int() with base 10: '十'",
+        f"stockrep: {broken_csv_path} に正しくない行が 2 件あります",
+    ]
+
+
+def test_main_reads_every_file(
+    october_csv_path: Path, csv_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    cli.main([str(october_csv_path), str(csv_path), "--until", "2026-11-30"])
+    lines = capsys.readouterr().out.splitlines()
+    assert lines == ["2026-11-30 時点の在庫", "MD-1001    33", "MD-1002    25"]
+
+
+def test_main_daily(csv_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    cli.main([str(csv_path), "--daily", "--until", "2026-11-04"])
+    assert capsys.readouterr().out == "2026-11-02    +40\n2026-11-04    -12\n"

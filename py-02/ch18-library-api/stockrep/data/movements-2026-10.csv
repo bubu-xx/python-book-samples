@@ -1,0 +1,5 @@
+date,sku,warehouse,kind,quantity
+2026-10-20,MD-1001,tokyo,in,10
+2026-10-20,MD-1003,osaka,in,12
+2026-10-27,MD-1004,tokyo,in,5
+2026-10-30,MD-1003,osaka,out,4

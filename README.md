@@ -5,6 +5,7 @@ Python の本に載せたサンプルコードです。本の中にも全文を�
 | フォルダ | 本 |
 |---|---|
 | `py-01/` | 初心者から中級者になる Python 入門 |
+| `py-02/` | 人に渡せるコードが書けるようになる Python 実践 |
 
 ## py-01：初心者から中級者になる Python 入門
 
@@ -48,6 +49,38 @@ Python の本に載せたサンプルコードです。本の中にも全文を�
 | 26章 画面のあるアプリにする | `ch26-gui/` | `gui-practice/`（`grid_gui.py`、`hello_gui.py`、`label_none.py`、`timer.py`）、`warikan/`（26章を終えた時点のプロジェクト） |
 | 27章 小さなアプリを仕上げる | `ch27-app/` | `kakeibo/`（27章を終えた時点のプロジェクト） |
 
+## py-02：人に渡せるコードが書けるようになる Python 実践
+
+本で1章から育てる在庫の集計ツール `stockrep` を、章ごとのフォルダに入れています。
+
+- 4章からは、その章を終えた時点のプロジェクト全体を `stockrep/` にまるごと入れています。どの章のフォルダでも、`uv sync --locked` のあと、テスト（`uv run pytest`）と検査（`uv run ruff check`・`uv run mypy`）が通ります。
+- 1・2章は、本文で全文を載せたプロジェクトのファイル（`src/stockrep/__init__.py`・`tests/test_totals.py`）の、その章の最後の形を `files/` に入れています。`pyproject.toml` などは、本の1章のとおり `uv init` で作ってください。3章は `src/stockrep/__init__.py` の一部だけを本に載せているので、フォルダを作っていません。3章で足したものは、4章の `stockrep/` で全体を見られます。
+- 本文で「練習用」として作るファイル（`scratch/` の下のものや、確かめたら消すテストなど）は、プロジェクトには入れず、`practice/` に同じ道で入れています。プロジェクトのフォルダに写してから、本と同じコマンドで動かします。7章の Git のフックは、`.git/` の下に置くファイルなので `practice/git-hooks/` に入れています。
+- 練習問題の解答のうち、ファイルの全文を載せたものは `answers/` に入れています。関数だけを載せた解答は入れていないので、本を見て書き足してください。
+- 「✕ よくある間違い」のコードはファイルの名前を付けていないので入れていません。
+
+| 章 | フォルダ | 中身 |
+|---|---|---|
+| 1章 プロジェクトを始める | `ch01-project/` | `files/`（この章で書いたプロジェクトのファイル：`src/stockrep/__init__.py`、`tests/test_totals.py`） |
+| 2章 型ヒントで意図を書き、検査する | `ch02-typing/` | `files/`（この章で書いたプロジェクトのファイル：`src/stockrep/__init__.py`、`tests/test_totals.py`）、`practice/`（練習用：`scratch/anyobj.py`、`scratch/generic.py`、`scratch/kinds.py`、`scratch/loose.py`、`scratch/page.py`、`scratch/render.py`、`scratch/rows.py`、`scratch/variance.py`）、`answers/`（`scratch/`） |
+| 4章 関数とモジュールに分ける | `ch04-modules/` | `stockrep/`（4章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/lazy_check.py`）、`answers/`（`src/`） |
+| 5章 テストを書く | `ch05-testing/` | `stockrep/`（5章を終えた時点のプロジェクト）、`practice/`（練習用：`tests/test_bigfile.py`、`tests/test_health.py`、`tests/test_shared.py`） |
+| 6章 失敗を扱う（例外の設計、ログ） | `ch06-failures/` | `stockrep/`（6章を終えた時点のプロジェクト）、`practice/`（練習用：`data/short.csv`） |
+| 7章 変更のたびに検査を回す（pre-commit、GitHub Actions） | `ch07-ci/` | `stockrep/`（7章を終えた時点のプロジェクト）、`practice/`（練習用：`git-hooks/pre-commit`） |
+| 8章 繰り返しと大きなデータ | `ch08-streams/` | `stockrep/`（8章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/measure.py`、`scratch/passes.py`） |
+| 9章 関数を道具にする | `ch09-func-tools/` | `stockrep/`（9章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/broad.py`、`scratch/late.csv`、`scratch/levels.py`、`scratch/split.py`、`scratch/swallow.py`、`scratch/typed.py`） |
+| 10章 クラスを設計する | `ch10-class-design/` | `stockrep/`（10章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/broken.py`、`scratch/explicit.py`、`scratch/inventory_demo.py`、`scratch/ship.py`） |
+| 11章 読みやすさを保つ | `ch11-readability/` | `stockrep/`（11章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/mixed.csv`） |
+| 12章 設定を読み、外の API を呼ぶ | `ch12-io/` | `stockrep/`（12章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/modes.py`、`scratch/params.py`、`scratch/pool.py`、`scratch/timeout.py`） |
+| 13章 データベースに保存する | `ch13-database/` | `stockrep/`（13章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/commits.py`、`tests/test_leak.py`） |
+| 14章 遅いところを測って直す | `ch14-profiling/` | `stockrep/`（14章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/costs.py`、`scratch/typo.csv`） |
+| 15章 待ち時間を重ねる、並行に動かす | `ch15-concurrency/` | `stockrep/`（15章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/blocking.py`、`scratch/clock.py`、`scratch/forget.py`、`scratch/par.py`） |
+| 16章 既存のコードを読んで直す | `ch16-debugging/` | `stockrep/`（16章を終えた時点のプロジェクト） |
+| 17章 安全に保つ | `ch17-security/` | `stockrep/`（17章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/old-requirements.txt`、`scratch/risky.py`、`scratch/show_settings.py`、`scratch/trust_url.py`）、`answers/`（`scratch/`） |
+| 18章 使いやすい公開の API を設計する | `ch18-library-api/` | `stockrep/`（18章を終えた時点のプロジェクト）、`practice/`（練習用：`helper.py`、`legacy.py`、`scratch/reexport.py`、`scratch/stocktake.py`） |
+| 19章 Web API を設計して作る | `ch19-web-api/` | `stockrep/`（19章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/threads.py`、`scratch/w-0001.json`） |
+| 20章 人に渡せる形にする | `ch20-shipping/` | `stockrep/`（20章を終えた時点のプロジェクト） |
+
 ## 使い方
 
 まとめて取るときは、このページの「Code」→「Download ZIP」を押します。ファイルを1つだけ取るときは、ファイルを開いて「Download raw file」を押します。文字コードはすべて UTF-8 です。
@@ -75,6 +108,14 @@ uv run warikan 10000 3
 uv lock --upgrade-package pytest==9.2.0 --upgrade-package ruff==0.17.5
 ```
 
+**py-02 の `stockrep`**：`uv.lock` も入れてあるので、本と同じ版のパッケージがそろいます。章のフォルダの `stockrep` をターミナルで開き、先に `uv sync --locked` を実行してから、本と同じ `uv run` のコマンドで実行します。
+
+```bash
+cd py-02/ch20-shipping/stockrep
+uv sync --locked
+uv run pytest -q
+```
+
 **`practice/`**：プロジェクトのフォルダの同じ道に写してから、本と同じコマンドで試します。試したら消します（残すと、テストの数や検査の結果が本と変わります）。
 
 ## 動かした版
@@ -84,6 +125,7 @@ Linux で、次の版を使って確かめました。
 - Python 3.15.2：すべての `.py` を読み込めること（構文。わざと文法を誤った例を除く）。本に実行結果を載せたファイルは、本と同じ入力で実行して、本と同じ結果になること。
 - uv 0.13.8・pytest 9.2.0・Ruff 0.17.5：プロジェクトのテストの数と検査の結果、本文の `uv run` のコマンドの結果が、本と同じになること。`practice/` のファイルも、プロジェクトに写して、本と同じ結果になること。
 - Tcl/Tk 9.0：26章の画面のプログラムが、エラーなく起動すること。
+- py-02：章ごとの `stockrep` で、`uv sync --locked` のあと、テスト（pytest）・Ruff・mypy が通ること。1・2章の `files/` は、テストが通ること。すべての `.py` を読み込めること（構文）。
 
 ファイルの場所や日時のように、パソコンや実行のたびに変わる表示は、本と違うことがあります。本は Windows 11 と macOS で使うことを前提にしていて、OS によって違うところは本で説明しています。
 

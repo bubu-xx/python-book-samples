@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# テストの道具が作るもの
+.coverage
+
+# stockrep が作るデータベース
+*.db
+
+# 依存の弱点を調べるために書き出すもの
+pylock.toml
+
+# stockrep report -o で書く報告
+reports/
