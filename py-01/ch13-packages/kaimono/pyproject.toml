@@ -1,0 +1,10 @@
+[project]
+name = "kaimono"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "rich>=15.0.0",
+    "tzdata>=2026.6",
+]
