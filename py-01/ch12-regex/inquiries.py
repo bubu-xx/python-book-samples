@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 ORDER_NO = re.compile(r"KB-\d{4}-\d{5}")                                   # ← 形が固定：そのまま書く
-DATE = re.compile(r"(?P<y>\d{4})[/.-](?P<m>\d{1,2})[/.-](?P<d>\d{1,2})")   # ← 区切りの違いを文字クラスで吸収
+DATE = re.compile(r"(?P<y>\d{4})[/.-](?P<m>\d{1,2})[/.-](?P<d>\d{1,2})")   # ← 区切りを吸収
 PHONE = re.compile(r"""
     (?<![0-9])        # 前が数字でない（長い数字の一部に合わないように）
     0[0-9]{1,4}       # 市外局番（半角の数字だけ）
