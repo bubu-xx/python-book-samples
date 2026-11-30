@@ -18,6 +18,7 @@ def test_make_message_accepts_spaces():
         ("10000", "三", "1", "人数には整数"),
         ("10000", "3", "1.5", "集める単位には整数"),
         ("10000", "0", "1", "人数は1以上"),
+        ("10000", "3", "0", "集める単位は1以上"),
     ],
 )
 def test_make_message_errors(total, people, unit, words):

@@ -21,6 +21,8 @@ def make_message(total_text: str, people_text: str, unit_text: str) -> str:
     total = parse_int(total_text, "合計金額")
     people = parse_int(people_text, "人数")
     unit = parse_int(unit_text, "集める単位")
+    if unit < 1:
+        raise ValueError(f"集める単位は1以上にしてください: {unit}")
     per_person = split_bill(total, people, unit)
     return f"1人 {per_person:,} 円（おつり {change(total, people, unit):,} 円）"
 

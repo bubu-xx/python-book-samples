@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 
 AMOUNT_PATTERN = re.compile(r"([1-9１-９]\d{0,2}(?:,\d{3})+|[1-9１-９]\d*)円?")
+MONTH_PATTERN = re.compile(r"[0-9]{4}-(0[1-9]|1[0-2])")
 
 
 class EntryError(ValueError):
@@ -45,3 +46,11 @@ def make_entry(day: str, category: str, amount: str, memo: str = "") -> Entry:
     if not category:
         raise EntryError("分類が空です")
     return Entry(parse_day(day), category, parse_amount(amount), memo.strip())
+
+
+def parse_month(text: str) -> str:
+    """「2026-11」の形の月を確かめて返す。正しくなければ EntryError を送出する。"""
+    text = text.strip()
+    if MONTH_PATTERN.fullmatch(text) is None:
+        raise EntryError(f"月が正しくありません（2026-11 の形で書きます）: {text!r}")
+    return text

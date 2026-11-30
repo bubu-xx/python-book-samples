@@ -28,6 +28,8 @@ def release_info(name: str, version: str) -> dict | None:
         print(f"  {name} {version}：つながりませんでした")
     except TimeoutError:
         print(f"  {name} {version}：時間内に返事がありませんでした")
+    except ConnectionError:
+        print(f"  {name} {version}：通信が途中で切れました")
     time.sleep(1)                                                   # ← 問い合わせたら、成否によらず間をあける
     if data is not None:
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -39,6 +41,6 @@ for line in Path("packages.txt").read_text(encoding="utf-8").splitlines():
     data = release_info(name, version)
     if data is None:
         continue
-    first = data["urls"][0]["upload_time_iso_8601"]
-    uploaded = datetime.fromisoformat(first).astimezone(JST)
+    times = [datetime.fromisoformat(file["upload_time_iso_8601"]) for file in data["urls"]]
+    uploaded = min(times).astimezone(JST)                           # ← いちばん早く公開されたファイルの時刻
     print(f"{name} {version}：{uploaded:%Y-%m-%d %H:%M} 公開（日本時間）、Python {data['info']['requires_python']}")

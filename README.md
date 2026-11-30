@@ -23,17 +23,17 @@ Python の本に載せたサンプルコードです。本の中にも全文を�
 |---|---|---|
 | 1章 最初のプログラムを動かす | `ch01-first-run/` | `hello.py` |
 | 2章 ターミナルを使う | `ch02-terminal/` | `add.py`、`args.py`、`greet.py`、`answers/`（`honor.py`） |
-| 3章 値と変数、計算 | `ch03-values/` | `warikan.py` |
+| 3章 値と変数、計算 | `ch03-values/` | `builtin.py`、`count.py`、`names.py`、`price.py`、`price_input.py`、`split.py`、`warikan.py` |
 | 4章 文字を扱う | `ch04-strings/` | `receipt.py` |
 | 5章 条件で分ける | `ch05-conditions/` | `bath.py`、`greet.py` |
 | 6章 繰り返す | `ch06-loops/` | `register.py` |
-| 7章 まとめて扱う（リスト、辞書、タプル、集合） | `ch07-collections/` | `memo.py` |
+| 7章 まとめて扱う（リスト、辞書、タプル、集合） | `ch07-collections/` | `memo.py`、`stock.py` |
 | 8章 関数にまとめる | `ch08-functions/` | `bath.py` |
-| 9章 エラーを読んで直す、AI に聞いて確かめる | `ch09-errors-ai/` | `average.py`、`colon.py`、`total.py`、`answers/`（`report.py`） |
-| 10章 ファイルを読み書きする | `ch10-files/` | `vocab.py` |
+| 9章 エラーを読んで直す、AI に聞いて確かめる | `ch09-errors-ai/` | `average.py`、`colon.py`、`count.py`、`parse.py`、`total.py`、`answers/`（`report.py`） |
+| 10章 ファイルを読み書きする | `ch10-files/` | `members.py`、`shopping_read.py`、`vocab.py` |
 | 11章 日付と時刻を扱う | `ch11-datetime/` | `loans.py` |
 | 12章 決まった形の文字を探す（正規表現） | `ch12-regex/` | `inquiries.py`、`inquiries.txt` |
-| 13章 人が作った部品を使う | `ch13-packages/` | `calendar.py`、`kaimono/`（13章を終えた時点のプロジェクト）、`answers/`（`vocab/`） |
+| 13章 人が作った部品を使う | `ch13-packages/` | `calendar.py`、`use_rich.py`、`kaimono/`（13章を終えた時点のプロジェクト）、`answers/`（`vocab/`） |
 | 14章 Web からデータを取る | `ch14-web-api/` | `packages.txt`、`release_dates.py` |
 | 15章 自分のデータを型にする（クラス、データクラス） | `ch15-classes/` | `word.py`、`wordbook.py` |
 | 16章 値と参照、変数の届く範囲 | `ch16-references/` | `orders.py`、`shadow.py`、`tax.py`、`visits.py` |
@@ -47,7 +47,7 @@ Python の本に載せたサンプルコードです。本の中にも全文を�
 | 24章 テストを書きながら直す | `ch24-testing/` | `first/`（`check_people.py`）、`warikan/`（24章を終えた時点のプロジェクト）、`practice/`（練習用：`tests/test_float.py`、`tests/test_match.py`、`tests/test_order.py`、`tests/test_patch.py`、`tests/test_tmp.py`、`tests/test_wrong.py`） |
 | 25章 変更を記録して戻す（Git） | `ch25-git/` | `warikan/`（25章を終えた時点のプロジェクト） |
 | 26章 画面のあるアプリにする | `ch26-gui/` | `gui-practice/`（`grid_gui.py`、`hello_gui.py`、`label_none.py`、`timer.py`）、`warikan/`（26章を終えた時点のプロジェクト） |
-| 27章 小さなアプリを仕上げる | `ch27-app/` | `kakeibo/`（27章を終えた時点のプロジェクト） |
+| 27章 小さなアプリを仕上げる | `ch27-app/` | `load_speed.py`、`kakeibo/`（27章を終えた時点のプロジェクト） |
 
 ## py-02：人に渡せるコードが書けるようになる Python 実践
 

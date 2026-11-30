@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from kakeibo.models import Entry, EntryError, make_entry, parse_amount
+from kakeibo.models import Entry, EntryError, make_entry, parse_amount, parse_month
 
 
 @pytest.mark.parametrize(
@@ -32,3 +32,9 @@ def test_make_entry_rejects_bad_day():
 def test_make_entry_rejects_empty_category():
     with pytest.raises(EntryError, match="分類"):
         make_entry("2026-11-01", "  ", "1280")
+
+
+@pytest.mark.parametrize("text", ["2026/11", "11", "2026-1", "2026-13"])
+def test_parse_month_rejects(text):
+    with pytest.raises(EntryError, match="月"):
+        parse_month(text)

@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from kakeibo import report, storage
-from kakeibo.models import EntryError, make_entry
+from kakeibo.models import EntryError, make_entry, parse_month
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -39,10 +39,11 @@ def main(argv: list[str] | None = None) -> None:
         elif args.command == "list":
             entries = storage.load(args.file)
             if args.month:
-                entries = report.in_month(entries, args.month)
+                entries = report.in_month(entries, parse_month(args.month))
             for e in sorted(entries, key=lambda e: e.day):
                 print(f"{e.day}{e.amount:>8,} 円  {e.category}  {e.memo}".rstrip())
         elif args.command == "report":
-            print(report.format_report(storage.load(args.file), args.month))
+            month = parse_month(args.month)
+            print(report.format_report(storage.load(args.file), month))
     except EntryError as e:
         parser.error(str(e))

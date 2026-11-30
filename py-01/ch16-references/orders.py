@@ -19,7 +19,7 @@ def new_order(items: list[tuple[str, int]], notes: list[str] | None = None) -> d
     for _, price in items:
         subtotal += price
     shipping = 0 if subtotal >= DEFAULTS["free_over"] else DEFAULTS["shipping"]
-    return {"items": list(items), "notes": notes,                # ← 渡されたリストは複製して持つ
+    return {"items": list(items), "notes": list(notes),          # ← 渡されたリストは複製して持つ
             "subtotal": subtotal, "shipping": shipping}
 
 

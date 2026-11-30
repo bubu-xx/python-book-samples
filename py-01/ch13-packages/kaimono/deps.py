@@ -1,4 +1,5 @@
 import re
+import sys
 import tomllib
 from importlib.metadata import distributions
 
@@ -14,7 +15,7 @@ installed = []
 for dist in distributions():                                  # ← いま動いている環境に入っている全部の配布物
     installed.append((dist.metadata["Name"].lower(), dist.version))
 
-print(f"{project['name']} の .venv に入っているパッケージ")
+print(f"{project['name']}：{sys.prefix} に入っているパッケージ")
 for name, ver in sorted(installed):
     if name in direct:
         print(f"  {name:15} {ver:9} 自分で入れた（条件 {direct[name]}）")
