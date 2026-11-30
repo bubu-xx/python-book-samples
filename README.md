@@ -62,12 +62,13 @@ Python の本に載せたサンプルコードです。本の中にも全文を�
 | 章 | フォルダ | 中身 |
 |---|---|---|
 | 1章 プロジェクトを始める | `ch01-project/` | `files/`（この章で書いたプロジェクトのファイル：`src/stockrep/__init__.py`、`tests/test_totals.py`） |
-| 2章 型ヒントで意図を書き、検査する | `ch02-typing/` | `files/`（この章で書いたプロジェクトのファイル：`src/stockrep/__init__.py`、`tests/test_totals.py`）、`practice/`（練習用：`scratch/anyobj.py`、`scratch/generic.py`、`scratch/kinds.py`、`scratch/loose.py`、`scratch/page.py`、`scratch/render.py`、`scratch/rows.py`、`scratch/variance.py`）、`answers/`（`scratch/`） |
+| 2章 型ヒントで意図を書き、検査する | `ch02-typing/` | `files/`（この章で書いたプロジェクトのファイル：`src/stockrep/__init__.py`、`tests/test_totals.py`）、`practice/`（練習用：`scratch/anyobj.py`、`scratch/generic.py`、`scratch/kinds.py`、`scratch/loose.py`、`scratch/page.py`、`scratch/render.py`、`scratch/restock.py`、`scratch/rows.py`、`scratch/variance.py`）、`answers/`（`scratch/`） |
+| 3章 データを型で表す | `ch03-data-types/` | `files/`（この章で書いたプロジェクトのファイル：`src/stockrep/__init__.py`、`tests/test_totals.py`） |
 | 4章 関数とモジュールに分ける | `ch04-modules/` | `stockrep/`（4章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/lazy_check.py`）、`answers/`（`src/`） |
 | 5章 テストを書く | `ch05-testing/` | `stockrep/`（5章を終えた時点のプロジェクト）、`practice/`（練習用：`tests/test_bigfile.py`、`tests/test_health.py`、`tests/test_shared.py`） |
 | 6章 失敗を扱う（例外の設計、ログ） | `ch06-failures/` | `stockrep/`（6章を終えた時点のプロジェクト）、`practice/`（練習用：`data/short.csv`） |
 | 7章 変更のたびに検査を回す（pre-commit、GitHub Actions） | `ch07-ci/` | `stockrep/`（7章を終えた時点のプロジェクト）、`practice/`（練習用：`git-hooks/pre-commit`） |
-| 8章 繰り返しと大きなデータ | `ch08-streams/` | `stockrep/`（8章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/measure.py`、`scratch/passes.py`） |
+| 8章 繰り返しと大きなデータ | `ch08-streams/` | `stockrep/`（8章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/closing.py`、`scratch/measure.py`、`scratch/passes.py`） |
 | 9章 関数を道具にする | `ch09-func-tools/` | `stockrep/`（9章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/broad.py`、`scratch/late.csv`、`scratch/levels.py`、`scratch/split.py`、`scratch/swallow.py`、`scratch/typed.py`） |
 | 10章 クラスを設計する | `ch10-class-design/` | `stockrep/`（10章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/broken.py`、`scratch/explicit.py`、`scratch/inventory_demo.py`、`scratch/ship.py`） |
 | 11章 読みやすさを保つ | `ch11-readability/` | `stockrep/`（11章を終えた時点のプロジェクト）、`practice/`（練習用：`scratch/mixed.csv`） |

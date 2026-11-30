@@ -6,7 +6,11 @@ Python 3.15 以上が要ります。版ごとの変更は `CHANGELOG.md` にあ�
 
 ## 入れる
 
-コマンドだけを使うときは、uv の道具として入れます（Web API も動かすときは `stockrep[web]`）。
+コマンドだけを使うときは、uv の道具として入れます。
+
+- `uv tool install "stockrep @ git+https://github.com/your-name/stockrep@v0.2.0"`
+
+Web API も動かすときは、`stockrep[web]` を入れます。
 
 - `uv tool install "stockrep[web] @ git+https://github.com/your-name/stockrep@v0.2.0"`
 

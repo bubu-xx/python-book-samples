@@ -46,7 +46,7 @@ class MovementStore:
     """入出庫の記録を保存するデータベース。MovementSource としても使える。
 
     作ったときに開き、close() を呼ぶか with を抜けたときに閉じる。
-    作ったスレッドの中だけで使う（他のスレッドから使うと StoreError）。
+    作ったスレッドの中だけで使う（他のスレッドから読み書きすると StoreError）。
     """
 
     def __init__(self, path: Path, *, create: bool = True) -> None:

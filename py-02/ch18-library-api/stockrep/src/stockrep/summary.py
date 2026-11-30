@@ -44,7 +44,7 @@ def low_stock(stock: Stock, threshold: int) -> list[str]:
 
 @deprecated(
     "stockrep 0.2.0 から非推奨で、1.0.0 で取り除く予定です。"
-    "FORMATTERS['text'].format() を使ってください"
+    "read_inventory() で数えてから FORMATTERS['text'].format() に渡してください"
 )
 def report(
     source: MovementSource,
